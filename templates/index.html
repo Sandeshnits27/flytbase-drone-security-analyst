@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlytBase | Drone Security Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">F</span>
+      <span>FlytBase</span>
+    </div>
+    <nav>
+      <button class="nav-item active" data-tab="overview">Overview</button>
+      <button class="nav-item" data-tab="frames">Frame index</button>
+      <button class="nav-item" data-tab="alerts">Alerts</button>
+    </nav>
+    <div class="dock-status">
+      <span class="status-dot"></span>
+      <div><strong>Dock 01</strong><small>Online · 84% battery</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">PROPERTY / GATEWAY ESTATE</p>
+        <h1>Security overview</h1>
+      </div>
+      <button id="resetBtn" class="secondary">Reset simulation</button>
+    </header>
+
+    <section id="overview" class="tab active">
+      <div class="summary-card">
+        <div>
+          <p class="eyebrow">AI VIDEO SUMMARY</p>
+          <p id="summaryText" class="summary-text">Loading analysis...</p>
+        </div>
+        <button id="speakSummary" class="icon-btn" title="Read summary" aria-label="Read summary">▶</button>
+      </div>
+
+      <div class="metrics">
+        <article><p>Indexed frames</p><strong id="frameCount">—</strong><small>Across 1 day</small></article>
+        <article><p>Objects detected</p><strong id="objectCount">—</strong><small>Vehicles & people</small></article>
+        <article><p>Active alerts</p><strong id="alertCount">—</strong><small id="alertSeverity">No critical alerts</small></article>
+        <article><p>Locations watched</p><strong id="locationCount">—</strong><small>Fixed perimeter</small></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-header"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Analyst log</h2></div></div>
+          <div id="eventList" class="event-list"></div>
+        </section>
+        <section class="panel alert-panel">
+          <div class="panel-header"><div><p class="eyebrow">REQUIRES ATTENTION</p><h2>Alerts</h2></div></div>
+          <div id="alertList" class="alert-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="frames" class="tab">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search truck, person, gate...">
+        <div class="time-range">
+          <input id="startTime" type="time" aria-label="Start time">
+          <span>to</span>
+          <input id="endTime" type="time" aria-label="End time">
+        </div>
+        <button id="searchBtn" class="primary">Search index</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Frame</th><th>Time</th><th>Location</th><th>Description</th><th>Objects</th></tr></thead>
+          <tbody id="frameTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="alerts" class="tab">
+      <div class="panel full-panel">
+        <div class="panel-header"><div><p class="eyebrow">SECURITY QUEUE</p><h2>All alerts</h2></div></div>
+        <div id="allAlertList" class="alert-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="chat">
+    <div class="chat-header"><div><p class="eyebrow">ASSISTANT</p><h2>Ask the agent</h2></div></div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="message agent">What objects were in the video?</div>
+    </div>
+    <div class="suggestions">
+      <button data-question="What objects were in the video?">Objects</button>
+      <button data-question="Show all truck events">Truck events</button>
+      <button data-question="Were there any alerts?">Alerts</button>
+    </div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="Ask a follow-up..." autocomplete="off">
+      <button class="send" aria-label="Send">→</button>
+    </form>
+  </aside>
+  <script src="/static/app.js"></script>
+</body>
+</html>
